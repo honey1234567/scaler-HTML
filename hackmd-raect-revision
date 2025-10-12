@@ -2,6 +2,66 @@ https://youtu.be/DNYXgtZBRPE-err boundary
 
 https://hackmd.io/9DcsIkhkR2-g0S1a5F_5PQ#1-How-does-react-Work
 
+https://www.geeksforgeeks.org/node-js/difference-between-fetch-and-axios-js-for-making-http-requests/
+
+https://youtu.be/xV1BK3ZYxuA
+
+https://youtu.be/szXMBGKGTdE
+
+Now search 
+
+Angular's HttpClient, Axios, and the Fetch API are all tools for making HTTP requests in web applications, but they differ in their origin, features, and usage:
+1. Fetch API:
+Origin: Native browser API, built into modern JavaScript environments.
+Features: Lightweight and requires no external dependencies. Returns a Promise that resolves to a Response object. Requires manual handling of JSON parsing (response.json()) and error checking (checking response.ok or response.status).
+Usage: Ideal for simple requests and when minimizing dependencies is a priority.
+JavaScript
+
+fetch('https://api.example.com/data')
+  .then(response => {
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+    return response.json();
+  })
+  .then(data => console.log(data))
+  .catch(error => console.error('There was a problem with the fetch operation:', error));
+2. Axios:
+Origin: A popular, third-party JavaScript library.
+Features: Offers a more user-friendly API with built-in features like automatic JSON parsing, request and response interceptors, request cancellation, and XSRF protection. Handles errors more consistently by rejecting the Promise for both network failures and HTTP error status codes.
+Usage: Suitable for more complex applications requiring advanced features and a smoother development experience.
+JavaScript
+
+axios.get('https://api.example.com/data')
+  .then(response => console.log(response.data))
+  .catch(error => console.error('There was a problem with the Axios request:', error));
+3. Angular's HttpClient:
+Origin: A module provided within the Angular framework.
+Features: Designed specifically for Angular applications, integrating seamlessly with Angular's dependency injection and RxJS for handling asynchronous operations. Offers features like interceptors for global request/response modifications, typed responses, and built-in error handling mechanisms.
+Usage: The standard and recommended way to make HTTP requests within an Angular application.
+TypeScript
+
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class DataService {
+  constructor(private http: HttpClient) {}
+
+  getData(): Observable<any> {
+    return this.http.get('https://api.example.com/data');
+  }
+}
+
+Native vs. Library vs. Framework-specific: Fetch is native, Axios is a standalone library, and HttpClient is part of Angular.
+Features: Axios and HttpClient offer more advanced features (interceptors, automatic JSON parsing, cancellation) compared to the basic Fetch API.
+Error Handling: Axios and HttpClient provide more consistent and robust error handling mechanisms. Fetch requires manual error checking.
+Integration: HttpClient is tightly integrated with Angular, while Axios and Fetch can be used in any JavaScript environment.
+
+
 React BookLet for Interview Prep
 1. How does react Work?
 React is a JavaScript library for building user interfaces using a component-based architecture. It divides the UI into reusable components, each managing its own state and lifecycle. React uses a virtual DOM to efficiently update the real DOM, minimizing performance costs. It follows a declarative approach, where developers describe how the UI should look for different states, and React handles the updates. Data flows unidirectionally from parent to child components, making state management more predictable.
